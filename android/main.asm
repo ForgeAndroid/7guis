@@ -7,7 +7,10 @@ include 'api/android/content/res.inc'
 include 'api/android/util.inc'
 include 'api/android/view.inc'
 include 'api/android/widget.inc'
+include 'api/android/text.inc'
 include 'api/java/lang.inc'
+include 'api/java/util.inc'
+include 'api/java/text.inc'
 include 'config.inc'
 
 Main := 'Ldev/forgeandroid/seven/Main;'
@@ -16,12 +19,14 @@ include 'shared/activity.inc'
 include 'shared/widgets.inc'
 include 'shared/listeners.inc'
 include 'examples/01-counter/counter.inc'
+include 'examples/02-temperature/temperature.inc'
 
 macro _references
     deftype java.lang.Object
     deffield android.util.DisplayMetrics.density
     deffield android.util.TypedValue.resourceId
-    defproto _listeners, "V", <"Landroid/view/View$OnClickListener;">
+    deffield java.util.Locale.US
+    defproto _listeners, "V", <"Landroid/text/TextWatcher;", "Landroid/view/View$OnClickListener;">
 end macro
 
 macro _activity
@@ -32,6 +37,7 @@ macro _activity
     widgets
     listeners
     counter
+    temperature
 end macro
 
 dex_lists _activity, _references

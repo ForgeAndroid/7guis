@@ -5,6 +5,7 @@ Android implementations of the [7GUIs tasks](https://eugenkiss.github.io/7guis/t
 | Screen | ForgeDex | Zig |
 | --- | --- | --- |
 | 01 Counter | [Button and counter](examples/01-counter/counter.inc) | — |
+| 02 Temperature converter | [Text watcher, parsing and arithmetic](examples/02-temperature/temperature.inc) | — |
 
 ## Try it
 
@@ -26,6 +27,7 @@ Install `zig-out/seven.apk` on Android 10 or newer. Run
 | Task | Interaction to try |
 | --- | --- |
 | Counter | Start with a fresh launch. Tap Count twice and check that the value reaches 2. |
+| Temperature converter | Enter 32 °F and check for 0 °C. Enter 100 °C and check for 212 °F. A lone minus sign should leave the other field unchanged. |
 
 ## License
 

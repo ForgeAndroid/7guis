@@ -26,7 +26,7 @@ macro activity
         invoke_virtual android.content.Intent.getIntExtra, v0, v1, v2
         move_result v0
         if_lez v0, .home
-        const_4 v1, 1
+        const_4 v1, 2
         if_gt v0, v1, .home
         iput v0, p0, '->screen:I'
         invoke_virtual android.app.Activity.getActionBar, p0
@@ -36,13 +36,19 @@ macro activity
         invoke_virtual android.app.ActionBar.setDisplayHomeAsUpEnabled, v1, v2
     .route:
         invoke_virtual '->page()V', p0
+        const_4 v1, 1
+        if_ne v0, v1, .second
         invoke_virtual '->counterScreen()V', p0
+        return_void
+    .second:
+        invoke_virtual '->temperatureScreen()V', p0
         return_void
     .home:
         invoke_virtual '->page()V', p0
         iget_object v2, p0, '->root:Landroid/widget/LinearLayout;'
         sectionHeader 'ForgeDex'
         taskRow 1, 'Counter'
+        taskRow 2, 'Temperature converter'
         return_void
     end method
 

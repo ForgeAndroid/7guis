@@ -23,6 +23,7 @@ test "$(head -c 3 "$tmp/classes.dex")" = dex
 if command -v dexdump >/dev/null; then
     dexdump -d "$tmp/classes.dex" > "$tmp/disassembly"
     grep -Fq 'Main.increment:()V' "$tmp/disassembly"
+    grep -Fq 'Main.convert:()V' "$tmp/disassembly"
     ! grep -q 'PUBLIC NATIVE' "$tmp/disassembly" || exit 1
 fi
 if command -v apksigner >/dev/null; then

@@ -20,4 +20,20 @@ macro listeners
     .done:
         return_void
     end method
+
+    method '->afterTextChanged(Landroid/text/Editable;)V', ACC_PUBLIC, locals 2
+        iget v0, p0, '->screen:I'
+        const_4 v1, 2
+        if_ne v0, v1, .done
+        invoke_virtual '->convert()V', p0
+        return_void
+    .done:
+        return_void
+    end method
+    method '->beforeTextChanged(Ljava/lang/CharSequence;III)V', ACC_PUBLIC, locals 0
+        return_void
+    end method
+    method '->onTextChanged(Ljava/lang/CharSequence;III)V', ACC_PUBLIC, locals 0
+        return_void
+    end method
 end macro

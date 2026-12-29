@@ -115,10 +115,37 @@ macro widgets
         return_void
     end method
 
+    method '->field(ILjava/lang/String;)Landroid/widget/EditText;', ACC_PUBLIC, locals 5
+        new_instance v0, android.widget.EditText
+        invoke_direct android.widget.EditText.new.Context, v0, p0
+        invoke_virtual android.widget.TextView.setSingleLine.none, v0
+        invoke_virtual android.widget.TextView.setHint.CharSequence, v0, p2
+        const_4 v1, 1
+        new_array v2, v1, '[Landroid/text/InputFilter;'
+        new_instance v3, android.text.InputFilter.LengthFilter
+        const v4, 42
+        invoke_direct android.text.InputFilter.LengthFilter.new, v3, v4
+        const_4 v4, 0
+        aput_object v3, v2, v4
+        invoke_virtual android.widget.TextView.setFilters, v0, v2
+        invoke_virtual '->attach(Landroid/view/View;I)V', p0, v0, p1
+        return_object v0
+    end method
+
     method '->text(I)Landroid/widget/TextView;', ACC_PUBLIC, locals 1
         invoke_virtual android.app.Activity.findViewById, p0, p1
         move_result_object v0
         check_cast v0, android.widget.TextView
+        return_object v0
+    end method
+
+    method '->read(I)Ljava/lang/String;', ACC_PUBLIC, locals 1
+        invoke_virtual '->text(I)Landroid/widget/TextView;', p0, p1
+        move_result_object v0
+        invoke_virtual android.widget.TextView.getText, v0
+        move_result_object v0
+        invoke_virtual java.lang.Object.toString, v0
+        move_result_object v0
         return_object v0
     end method
 end macro
