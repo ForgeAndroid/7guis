@@ -1,0 +1,23 @@
+macro listeners
+
+    method '->onClick(Landroid/view/View;)V', ACC_PUBLIC, locals 3
+        invoke_virtual android.view.View.getId, p1
+        move_result v0
+        iget v1, p0, '->screen:I'
+        if_nez v1, .task
+        new_instance v1, android.content.Intent
+        const_class v2, Main
+        invoke_direct android.content.Intent.new.Context_Class, v1, p0, v2
+        const_string v2, 'task'
+        invoke_virtual android.content.Intent.putExtra.String_int, v1, v2, v0
+        invoke_virtual android.app.Activity.startActivity.Intent, p0, v1
+        return_void
+    .task:
+        const_4 v2, 1
+        if_ne v1, v2, .done
+        invoke_virtual '->increment()V', p0
+        return_void
+    .done:
+        return_void
+    end method
+end macro

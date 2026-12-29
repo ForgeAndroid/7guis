@@ -1,0 +1,41 @@
+format binary as 'dex'
+include 'dex/forgedex.inc'
+include 'api/android/_root.inc'
+include 'api/android/app.inc'
+include 'api/android/content.inc'
+include 'api/android/content/res.inc'
+include 'api/android/util.inc'
+include 'api/android/view.inc'
+include 'api/android/widget.inc'
+include 'api/java/lang.inc'
+include 'config.inc'
+
+Main := 'Ldev/forgeandroid/seven/Main;'
+
+include 'shared/activity.inc'
+include 'shared/widgets.inc'
+include 'shared/listeners.inc'
+include 'examples/01-counter/counter.inc'
+
+macro _references
+    deftype java.lang.Object
+    deffield android.util.DisplayMetrics.density
+    deffield android.util.TypedValue.resourceId
+    defproto _listeners, "V", <"Landroid/view/View$OnClickListener;">
+end macro
+
+macro _activity
+    defclass Main, ACC_PUBLIC, android.app.Activity, _ifaces
+    deffield '->screen:I', ACC_PRIVATE
+    deffield '->root:Landroid/widget/LinearLayout;', ACC_PRIVATE
+    activity
+    widgets
+    listeners
+    counter
+end macro
+
+dex_lists _activity, _references
+macro _interfaces
+    _ifaces = _listeners_tl
+end macro
+dex_file _interfaces

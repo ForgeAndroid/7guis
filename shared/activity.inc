@@ -1,0 +1,54 @@
+; In the home list, v2 is the parent layout and v0/v1 are scratch.
+macro sectionHeader caption
+    const_string v0, caption
+    invoke_virtual '->section(Ljava/lang/String;)V', p0, v0
+end macro
+
+macro taskRow number, caption
+    const_4 v0, number
+    const_string v1, caption
+    invoke_virtual '->item(Landroid/widget/LinearLayout;ILjava/lang/String;)Landroid/widget/TextView;', p0, v2, v0, v1
+end macro
+
+; One Activity per screen. Back and Up both return to the list.
+macro activity
+    method '-><init>()V', ACC_PUBLIC or ACC_CONSTRUCTOR, locals 0
+        invoke_direct android.app.Activity.new, p0
+        return_void
+    end method
+
+    method '->onCreate(Landroid/os/Bundle;)V', ACC_PUBLIC, locals 4
+        invoke_super android.app.Activity.onCreate.Bundle, p0, p1
+        invoke_virtual android.app.Activity.getIntent, p0
+        move_result_object v0
+        const_string v1, 'task'
+        const_4 v2, 0
+        invoke_virtual android.content.Intent.getIntExtra, v0, v1, v2
+        move_result v0
+        if_lez v0, .home
+        const_4 v1, 1
+        if_gt v0, v1, .home
+        iput v0, p0, '->screen:I'
+        invoke_virtual android.app.Activity.getActionBar, p0
+        move_result_object v1
+        if_eqz v1, .route
+        const_4 v2, 1
+        invoke_virtual android.app.ActionBar.setDisplayHomeAsUpEnabled, v1, v2
+    .route:
+        invoke_virtual '->page()V', p0
+        invoke_virtual '->counterScreen()V', p0
+        return_void
+    .home:
+        invoke_virtual '->page()V', p0
+        iget_object v2, p0, '->root:Landroid/widget/LinearLayout;'
+        sectionHeader 'ForgeDex'
+        taskRow 1, 'Counter'
+        return_void
+    end method
+
+    method '->onNavigateUp()Z', ACC_PUBLIC, locals 1
+        invoke_virtual android.app.Activity.finish, p0
+        const_4 v0, 1
+        return v0
+    end method
+end macro
