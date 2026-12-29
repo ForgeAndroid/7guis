@@ -6,12 +6,16 @@ Android implementations of the [7GUIs tasks](https://eugenkiss.github.io/7guis/t
 | --- | --- | --- |
 | 01 Counter | [Button and counter](examples/01-counter/counter.inc) | — |
 | 02 Temperature converter | [Text watcher, parsing and arithmetic](examples/02-temperature/temperature.inc) | — |
+| 03 Flight booker | [Form and Android date picker](examples/03-flight/flight.inc) | [Dates and booking rules](examples/03-flight/flight.zig) |
 
 ## Try it
 
 Use Linux, Zig 0.17.1, Git, tar, zip, POSIX sh, coreutils, flock and fasmg.
 If fasmg is missing, the build can bootstrap it using fasm on x86_64 Linux.
-The build uses ForgeDex and androidmeta to produce a signed DEX-only APK.
+Some fasm packages require 32-bit executable support. The first APK build needs Git
+access to the pinned dependencies, including [zig-bionic](https://github.com/ForgeAndroid/zig-bionic)
+and androidmeta. The build runs without an Android
+SDK, NDK, Gradle or Java installation.
 
 ```sh
 git clone https://github.com/ForgeAndroid/7guis.git
@@ -19,8 +23,20 @@ cd 7guis
 zig build
 ```
 
-Install `zig-out/seven.apk` on Android 10 or newer. Run
-`zig build check-apk` to check the archive and its DEX header.
+The default build produces **zig-out/seven.apk** for ARM64, Android 10 or
+newer. The first build fetches pinned Git revisions. Keys are generated in
+`.keys/debug/` for development. Keep them private and reuse them for updates.
+
+| Command | Result |
+| --- | --- |
+| `zig build test` | Run the model tests locally without a device |
+| `zig build check-apk` | Verify the archive, DEX header, JNI exports, ABI and ELF alignment |
+| `zig build -Dabi=x86_64 -p zig-out/emulator` | Build an x86_64 APK |
+| `zig build run` | Install and launch using adb |
+
+Checks use unzip, cmp, diff, awk and readelf. When available, dexdump
+compares the native methods declared in DEX with the exports from
+`libseven.so`. The checks also use apksigner and zipalign when installed.
 
 ## Device checklist
 
@@ -28,6 +44,7 @@ Install `zig-out/seven.apk` on Android 10 or newer. Run
 | --- | --- |
 | Counter | Start with a fresh launch. Tap Count twice and check that the value reaches 2. |
 | Temperature converter | Enter 32 °F and check for 0 °C. Enter 100 °C and check for 212 °F. A lone minus sign should leave the other field unchanged. |
+| Flight booker | Tap a date to open the Android calendar. Check Round trip to show the return date. Use Type dates manually to try 31.04.2027 or a return before departure. Book displays a local confirmation. |
 
 ## License
 

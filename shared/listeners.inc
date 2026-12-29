@@ -14,8 +14,13 @@ macro listeners
         return_void
     .task:
         const_4 v2, 1
-        if_ne v1, v2, .done
+        if_ne v1, v2, .flight
         invoke_virtual '->increment()V', p0
+        return_void
+    .flight:
+        const_4 v2, 3
+        if_ne v1, v2, .done
+        invoke_virtual '->flightClick(I)V', p0, v0
         return_void
     .done:
         return_void
@@ -24,8 +29,14 @@ macro listeners
     method '->afterTextChanged(Landroid/text/Editable;)V', ACC_PUBLIC, locals 2
         iget v0, p0, '->screen:I'
         const_4 v1, 2
-        if_ne v0, v1, .done
+        if_ne v0, v1, .flight
         invoke_virtual '->convert()V', p0
+        return_void
+    .flight:
+        const_4 v1, 3
+        if_ne v0, v1, .done
+        const_4 v1, 0
+        invoke_virtual '->validateFlight(Z)V', p0, v1
         return_void
     .done:
         return_void

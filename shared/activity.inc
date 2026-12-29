@@ -26,7 +26,7 @@ macro activity
         invoke_virtual android.content.Intent.getIntExtra, v0, v1, v2
         move_result v0
         if_lez v0, .home
-        const_4 v1, 2
+        const_4 v1, 3
         if_gt v0, v1, .home
         iput v0, p0, '->screen:I'
         invoke_virtual android.app.Activity.getActionBar, p0
@@ -35,13 +35,23 @@ macro activity
         const_4 v2, 1
         invoke_virtual android.app.ActionBar.setDisplayHomeAsUpEnabled, v1, v2
     .route:
+        const_4 v1, 3
+        if_lt v0, v1, .form
+        const_string v1, LIBRARY
+        invoke_static java.lang.System.loadLibrary, v1
+    .form:
         invoke_virtual '->page()V', p0
         const_4 v1, 1
         if_ne v0, v1, .second
         invoke_virtual '->counterScreen()V', p0
         return_void
     .second:
+        const_4 v1, 2
+        if_ne v0, v1, .third
         invoke_virtual '->temperatureScreen()V', p0
+        return_void
+    .third:
+        invoke_virtual '->flightScreen()V', p0
         return_void
     .home:
         invoke_virtual '->page()V', p0
@@ -49,6 +59,8 @@ macro activity
         sectionHeader 'ForgeDex'
         taskRow 1, 'Counter'
         taskRow 2, 'Temperature converter'
+        sectionHeader 'ForgeDex + Zig'
+        taskRow 3, 'Flight booker'
         return_void
     end method
 

@@ -8,6 +8,7 @@ include 'api/android/util.inc'
 include 'api/android/view.inc'
 include 'api/android/widget.inc'
 include 'api/android/text.inc'
+include 'api/android/graphics/drawable.inc'
 include 'api/java/lang.inc'
 include 'api/java/util.inc'
 include 'api/java/text.inc'
@@ -20,13 +21,14 @@ include 'shared/widgets.inc'
 include 'shared/listeners.inc'
 include 'examples/01-counter/counter.inc'
 include 'examples/02-temperature/temperature.inc'
+include 'examples/03-flight/flight.inc'
 
 macro _references
     deftype java.lang.Object
     deffield android.util.DisplayMetrics.density
     deffield android.util.TypedValue.resourceId
     deffield java.util.Locale.US
-    defproto _listeners, "V", <"Landroid/text/TextWatcher;", "Landroid/view/View$OnClickListener;">
+    defproto _listeners, "V", <"Landroid/app/DatePickerDialog$OnDateSetListener;", "Landroid/text/TextWatcher;", "Landroid/view/View$OnClickListener;">
 end macro
 
 macro _activity
@@ -38,6 +40,7 @@ macro _activity
     listeners
     counter
     temperature
+    flight
 end macro
 
 dex_lists _activity, _references
