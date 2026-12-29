@@ -30,7 +30,8 @@ case "$so" in
     lib/x86_64/*) grep -q 'Machine:.*X86-64' "$tmp/elf" ;;
 esac
 # Keep the native boundary explicit. Counter and temperature are DEX only.
-methods="Main_dateKey Main_dateLabel Main_bookingError Main_confirmation"
+methods="Main_dateKey Main_dateLabel Main_bookingError Main_confirmation
+Main_tick Main_elapsedText Main_durationText"
 printf '%s\n' $methods | LC_ALL=C sort > "$tmp/expected"
 awk '/GLOBAL +DEFAULT +[0-9]+ +Java_dev_forgeandroid_seven_/ {
     sub(/^Java_dev_forgeandroid_seven_/, "", $NF)

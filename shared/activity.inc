@@ -26,7 +26,7 @@ macro activity
         invoke_virtual android.content.Intent.getIntExtra, v0, v1, v2
         move_result v0
         if_lez v0, .home
-        const_4 v1, 3
+        const_4 v1, 4
         if_gt v0, v1, .home
         iput v0, p0, '->screen:I'
         invoke_virtual android.app.Activity.getActionBar, p0
@@ -51,7 +51,12 @@ macro activity
         invoke_virtual '->temperatureScreen()V', p0
         return_void
     .third:
+        const_4 v1, 3
+        if_ne v0, v1, .fourth
         invoke_virtual '->flightScreen()V', p0
+        return_void
+    .fourth:
+        invoke_virtual '->timerScreen()V', p0
         return_void
     .home:
         invoke_virtual '->page()V', p0
@@ -61,6 +66,7 @@ macro activity
         taskRow 2, 'Temperature converter'
         sectionHeader 'ForgeDex + Zig'
         taskRow 3, 'Flight booker'
+        taskRow 4, 'Timer'
         return_void
     end method
 

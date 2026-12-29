@@ -19,8 +19,13 @@ macro listeners
         return_void
     .flight:
         const_4 v2, 3
-        if_ne v1, v2, .done
+        if_ne v1, v2, .timer
         invoke_virtual '->flightClick(I)V', p0, v0
+        return_void
+    .timer:
+        const_4 v2, 4
+        if_ne v1, v2, .done
+        invoke_virtual '->resetClock()V', p0
         return_void
     .done:
         return_void
@@ -45,6 +50,18 @@ macro listeners
         return_void
     end method
     method '->onTextChanged(Ljava/lang/CharSequence;III)V', ACC_PUBLIC, locals 0
+        return_void
+    end method
+    method '->onStartTrackingTouch(Landroid/widget/SeekBar;)V', ACC_PUBLIC, locals 0
+        return_void
+    end method
+    method '->onProgressChanged(Landroid/widget/SeekBar;IZ)V', ACC_PUBLIC, locals 2
+        if_eqz p3, .done
+        invoke_virtual '->run()V', p0
+    .done:
+        return_void
+    end method
+    method '->onStopTrackingTouch(Landroid/widget/SeekBar;)V', ACC_PUBLIC, locals 2
         return_void
     end method
 end macro

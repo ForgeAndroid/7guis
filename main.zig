@@ -2,9 +2,11 @@
 //! Screens 1 and 2 have no native entry points.
 const a = @import("android");
 const flight = @import("examples/03-flight/flight.zig");
+const timer = @import("examples/04-timer/timer.zig");
 
 comptime {
     for (.{ "dateKey", "dateLabel", "bookingError", "confirmation" }) |name| expose(flight, name);
+    for (.{ "tick", "elapsedText", "durationText" }) |name| expose(timer, name);
 }
 
 fn expose(comptime module: type, comptime name: []const u8) void {
