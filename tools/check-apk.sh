@@ -32,7 +32,9 @@ esac
 # Keep the native boundary explicit. Counter and temperature are DEX only.
 methods="Main_dateKey Main_dateLabel Main_bookingError Main_confirmation
 Main_tick Main_elapsedText Main_durationText
-Main_changeContact Main_contactRow Main_contactName Main_selectedRow Main_canAdd"
+Main_changeContact Main_contactRow Main_contactName Main_selectedRow Main_canAdd
+Main_setupBoard Main_boardAction Main_resizeCircle
+Board_onDraw Board_onTouchEvent"
 printf '%s\n' $methods | LC_ALL=C sort > "$tmp/expected"
 awk '/GLOBAL +DEFAULT +[0-9]+ +Java_dev_forgeandroid_seven_/ {
     sub(/^Java_dev_forgeandroid_seven_/, "", $NF)

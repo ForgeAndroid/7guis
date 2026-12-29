@@ -15,6 +15,7 @@ include 'api/java/text.inc'
 include 'config.inc'
 
 Main := 'Ldev/forgeandroid/seven/Main;'
+Board := 'Ldev/forgeandroid/seven/Board;'
 
 include 'shared/activity.inc'
 include 'shared/widgets.inc'
@@ -47,7 +48,17 @@ macro _activity
     crud
 end macro
 
-dex_lists _activity, _references
+macro _board
+    defclass Board, ACC_PUBLIC, android.view.View
+    defmethod '->onDraw(Landroid/graphics/Canvas;)V', ACC_PUBLIC or ACC_NATIVE
+    defmethod '->onTouchEvent(Landroid/view/MotionEvent;)Z', ACC_PUBLIC or ACC_NATIVE
+    method '-><init>(Landroid/content/Context;)V', ACC_PUBLIC or ACC_CONSTRUCTOR, locals 0
+        invoke_direct android.view.View.new.Context, p0, p1
+        return_void
+    end method
+end macro
+
+dex_lists _board, _activity, _references
 macro _interfaces
     _ifaces = _listeners_tl
 end macro

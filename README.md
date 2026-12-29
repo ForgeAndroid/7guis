@@ -9,6 +9,7 @@ Android implementations of the [7GUIs tasks](https://eugenkiss.github.io/7guis/t
 | 03 Flight booker | [Form and Android date picker](examples/03-flight/flight.inc) | [Dates and booking rules](examples/03-flight/flight.zig) |
 | 04 Timer | [Seek bar and scheduled callbacks](examples/04-timer/timer.inc) | [Elapsed time and duration](examples/04-timer/timer.zig) |
 | 05 Contacts (CRUD) | [Fields, actions and list](examples/05-crud/crud.inc) | [Filtering and edits](examples/05-crud/crud.zig) |
+| 06 Circle drawer | Shared Activity and View | [Widgets, drawing and undo](examples/06-circles/circles.zig) |
 
 ## Try it
 
@@ -49,6 +50,7 @@ compares the native methods declared in DEX with the exports from
 | Flight booker | Tap a date to open the Android calendar. Check Round trip to show the return date. Use Type dates manually to try 31.04.2027 or a return before departure. Book displays a local confirmation. |
 | Timer | Reduce the duration until the timer stops. Extend it to resume, then reset it. |
 | Contacts (CRUD) | Filter by surname, select a row, update it and delete it. Create a new entry. |
+| Circle drawer | Tap to add circles or select the closest containing circle. Resize with the slider. One drag corresponds to one undo step. |
 
 ## License
 
