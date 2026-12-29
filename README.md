@@ -1,6 +1,9 @@
 # 7GUIs on Android
 
-Android implementations of the [7GUIs tasks](https://eugenkiss.github.io/7guis/tasks/).
+Explore three ways to build Android screens in one APK. The seven
+[7GUIs tasks](https://eugenkiss.github.io/7guis/tasks/) use the same
+Android theme, back stack and navigation. Follow the list from top to
+bottom to see how the work moves from Dalvik bytecode to Zig.
 
 | Screen | ForgeDex | Zig |
 | --- | --- | --- |
@@ -10,6 +13,20 @@ Android implementations of the [7GUIs tasks](https://eugenkiss.github.io/7guis/t
 | 04 Timer | [Seek bar and scheduled callbacks](examples/04-timer/timer.inc) | [Elapsed time and duration](examples/04-timer/timer.zig) |
 | 05 Contacts (CRUD) | [Fields, actions and list](examples/05-crud/crud.inc) | [Filtering and edits](examples/05-crud/crud.zig) |
 | 06 Circle drawer | Shared Activity and View | [Widgets, drawing and undo](examples/06-circles/circles.zig) |
+| 07 Cells | Shared Activity and View | [Editor and grid](examples/07-cells/cells.zig), [formulas](examples/07-cells/sheet.zig) and [scrolling](examples/07-cells/viewport.zig) |
+
+## How the screens work
+
+1. **ForgeDex** — Open Counter or Temperature Converter directly from the
+   home screen. Their code runs entirely in DEX. The first two screens
+   work before Android loads the native library.
+2. **ForgeDex + Zig** — Open Flight Booker and pick a return date.
+   The Activity forwards both dates to Zig through JNI. Zig validates
+   them and returns a status. The Activity updates the Book button.
+   Timer and Contacts use the same division of work.
+3. **Zig** — Open Circle Drawer or Cells. The Activity passes a custom
+   Android View to Zig. Zig creates the rest of the UI via androidmeta,
+   handles gestures and draws on Android Canvas.
 
 ## Try it
 
@@ -51,6 +68,37 @@ compares the native methods declared in DEX with the exports from
 | Timer | Reduce the duration until the timer stops. Extend it to resume, then reset it. |
 | Contacts (CRUD) | Filter by surname, select a row, update it and delete it. Create a new entry. |
 | Circle drawer | Tap to add circles or select the closest containing circle. Resize with the slider. One drag corresponds to one undo step. |
+| Cells | Tap A1 and type 12 over the selected 10. C1 updates from 20 to 24 and C3 from 35 to 39 as you type. Tap C1 to see `=A1*B1` or C3 for `=SUM(C1:C2)`. Enter `=C3` in A1 to see cycle detection. Tap Done to close the keyboard. Swipe to pan. |
+
+In Cells, tap a cell near the bottom of the screen. The formula bar stays
+at the top and the selected row scrolls above the keyboard. Try switching
+cells with the keyboard open, then rotate the phone. Swiping the grid
+should leave the editor and selection unchanged. Edits apply as you type.
+
+## Code map
+
+- [android/main.asm](android/main.asm) assembles the Activity and custom
+  View using [ForgeDex](https://github.com/ForgeAndroid/forgedex).
+  [activity.inc](shared/activity.inc) routes the seven tasks and loads
+  `libseven.so` for tasks 3 through 7. [listeners.inc](shared/listeners.inc)
+  forwards clicks, text changes and slider events to the active example.
+- [widgets.inc](shared/widgets.inc) contains shared DEX form helpers.
+  [ui.zig](shared/ui.zig) and [canvas.zig](shared/canvas.zig) wrap the
+  corresponding Android APIs for the last two screens.
+- [main.zig](main.zig) exports the JNI entry points. The hybrid tasks
+  expose small functions alongside their models. [tests.zig](tests.zig)
+  collects model and gesture tests that run without Android.
+- [build.zig](build.zig) pins zig-bionic, ForgeDex, fasmg and apksign.
+  Both the DEX includes and the typed Zig JNI bindings come from the
+  same [androidmeta](https://github.com/ForgeAndroid/androidmeta) revision.
+
+Cells uses A0 through Z99 and supports arithmetic, parentheses,
+`add`, `sub`, `mul`, `div`, `sum` and `avg`. An edit invalidates cached values.
+Visible cells evaluate on demand.
+
+This is an in-memory demo. It keeps up to 100 people, 128 circles and 512
+undo steps. Text inputs accept up to 42 UTF-16 code units. The spreadsheet
+limits reference depth to 96 and displays errors for invalid expressions.
 
 ## License
 

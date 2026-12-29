@@ -28,7 +28,7 @@ macro activity
         invoke_virtual android.content.Intent.getIntExtra, v0, v1, v2
         move_result v0
         if_lez v0, .home
-        const_4 v1, 6
+        const_4 v1, 7
         if_gt v0, v1, .home
         iput v0, p0, '->screen:I'
         invoke_virtual android.app.Activity.getActionBar, p0
@@ -83,6 +83,7 @@ macro activity
         taskRow 5, 'Contacts (CRUD)'
         sectionHeader 'Zig'
         taskRow 6, 'Circle drawer'
+        taskRow 7, 'Cells'
         return_void
     end method
 

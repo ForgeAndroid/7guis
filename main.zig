@@ -6,6 +6,7 @@ const flight = @import("examples/03-flight/flight.zig");
 const timer = @import("examples/04-timer/timer.zig");
 const crud = @import("examples/05-crud/crud.zig");
 const circles = @import("examples/06-circles/circles.zig");
+const cells = @import("examples/07-cells/cells.zig");
 const V = a.view.View;
 const Env = a.jni.Env;
 const Activity = a.app.Activity;
@@ -26,15 +27,18 @@ fn expose(comptime module: type, comptime name: []const u8) void {
 
 export fn Java_dev_forgeandroid_seven_Main_setupBoard(e: *Env, act: Activity.Ref, task: i32, board: V.Ref) callconv(.c) void {
     const u = Ui.init(e, act) catch return;
-    if (task != 6) return;
-    const title: [:0]const u8 = "Circle drawer";
+    const title: [:0]const u8 = if (task == 6) "Circle drawer" else "Cells";
     Activity.setTitle.CharSequence(e, act, e.newStringUTF(title) catch return) catch return;
-    circles.setup(u, board) catch return;
+    if (task == 6) circles.setup(u, board) catch return else cells.setup(u, board) catch return;
 }
 
 export fn Java_dev_forgeandroid_seven_Main_boardAction(e: *Env, act: Activity.Ref, id: i32) callconv(.c) void {
     const u = Ui.init(e, act) catch return;
-    circles.action(u, id) catch return;
+    if (id == 73) cells.action(u, id) catch return else circles.action(u, id) catch return;
+}
+
+export fn Java_dev_forgeandroid_seven_Main_editCell(e: *Env, act: Activity.Ref) callconv(.c) void {
+    cells.changed(Ui.init(e, act) catch return) catch return;
 }
 
 export fn Java_dev_forgeandroid_seven_Main_resizeCircle(e: *Env, act: Activity.Ref, n: i32, commit: u8) callconv(.c) void {
@@ -60,7 +64,7 @@ fn draw(e: *Env, view: V.Ref, canvas: Canvas.Ref) !void {
     const width = f(try V.getWidth(e, view)) / u.density;
     const height = f(try V.getHeight(e, view)) / u.density;
 
-    try circles.draw(p, width, height);
+    if (try V.getId(e, view) == 70) try cells.draw(p, width, height) else try circles.draw(p, width, height);
     try Canvas.restore(e, canvas);
 }
 
@@ -74,7 +78,7 @@ fn touch(e: *Env, view: V.Ref, event: Event.Ref) !void {
     const y = (try Event.getY.none(e, event)) / u.density;
     const kind = try Event.getActionMasked(e, event);
 
-    try circles.touch(u, kind, x, y);
+    if (try V.getId(e, view) == 70) try cells.touch(u, kind, x, y) else try circles.touch(u, kind, x, y);
 }
 
 export fn Java_dev_forgeandroid_seven_Board_onTouchEvent(e: *Env, view: V.Ref, event: Event.Ref) callconv(.c) u8 {

@@ -1,5 +1,6 @@
 macro listeners
     defmethod '->boardAction(I)V', ACC_PUBLIC or ACC_NATIVE
+    defmethod '->editCell()V', ACC_PUBLIC or ACC_NATIVE
     defmethod '->resizeCircle(IZ)V', ACC_PUBLIC or ACC_NATIVE
 
     method '->onClick(Landroid/view/View;)V', ACC_PUBLIC, locals 3
@@ -56,10 +57,14 @@ macro listeners
         return_void
     .contacts:
         const_4 v1, 5
-        if_ne v0, v1, .done
+        if_ne v0, v1, .cells
         const v1, 50
         invoke_virtual '->contactsClick(I)V', p0, v1
         return_void
+    .cells:
+        const_4 v1, 7
+        if_ne v0, v1, .done
+        invoke_virtual '->editCell()V', p0
     .done:
         return_void
     end method
