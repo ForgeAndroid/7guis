@@ -8,6 +8,7 @@ Android implementations of the [7GUIs tasks](https://eugenkiss.github.io/7guis/t
 | 02 Temperature converter | [Text watcher, parsing and arithmetic](examples/02-temperature/temperature.inc) | — |
 | 03 Flight booker | [Form and Android date picker](examples/03-flight/flight.inc) | [Dates and booking rules](examples/03-flight/flight.zig) |
 | 04 Timer | [Seek bar and scheduled callbacks](examples/04-timer/timer.inc) | [Elapsed time and duration](examples/04-timer/timer.zig) |
+| 05 Contacts (CRUD) | [Fields, actions and list](examples/05-crud/crud.inc) | [Filtering and edits](examples/05-crud/crud.zig) |
 
 ## Try it
 
@@ -47,6 +48,7 @@ compares the native methods declared in DEX with the exports from
 | Temperature converter | Enter 32 °F and check for 0 °C. Enter 100 °C and check for 212 °F. A lone minus sign should leave the other field unchanged. |
 | Flight booker | Tap a date to open the Android calendar. Check Round trip to show the return date. Use Type dates manually to try 31.04.2027 or a return before departure. Book displays a local confirmation. |
 | Timer | Reduce the duration until the timer stops. Extend it to resume, then reset it. |
+| Contacts (CRUD) | Filter by surname, select a row, update it and delete it. Create a new entry. |
 
 ## License
 

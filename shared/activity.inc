@@ -26,7 +26,7 @@ macro activity
         invoke_virtual android.content.Intent.getIntExtra, v0, v1, v2
         move_result v0
         if_lez v0, .home
-        const_4 v1, 4
+        const_4 v1, 5
         if_gt v0, v1, .home
         iput v0, p0, '->screen:I'
         invoke_virtual android.app.Activity.getActionBar, p0
@@ -56,7 +56,12 @@ macro activity
         invoke_virtual '->flightScreen()V', p0
         return_void
     .fourth:
+        const_4 v1, 4
+        if_ne v0, v1, .fifth
         invoke_virtual '->timerScreen()V', p0
+        return_void
+    .fifth:
+        invoke_virtual '->contactsScreen()V', p0
         return_void
     .home:
         invoke_virtual '->page()V', p0
@@ -67,6 +72,7 @@ macro activity
         sectionHeader 'ForgeDex + Zig'
         taskRow 3, 'Flight booker'
         taskRow 4, 'Timer'
+        taskRow 5, 'Contacts (CRUD)'
         return_void
     end method
 

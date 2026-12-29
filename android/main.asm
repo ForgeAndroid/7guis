@@ -23,6 +23,7 @@ include 'examples/01-counter/counter.inc'
 include 'examples/02-temperature/temperature.inc'
 include 'examples/03-flight/flight.inc'
 include 'examples/04-timer/timer.inc'
+include 'examples/05-crud/crud.inc'
 
 macro _references
     deftype java.lang.Object
@@ -43,6 +44,7 @@ macro _activity
     temperature
     flight
     timer
+    crud
 end macro
 
 dex_lists _activity, _references

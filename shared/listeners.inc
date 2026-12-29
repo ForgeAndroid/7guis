@@ -24,8 +24,13 @@ macro listeners
         return_void
     .timer:
         const_4 v2, 4
-        if_ne v1, v2, .done
+        if_ne v1, v2, .contacts
         invoke_virtual '->resetClock()V', p0
+        return_void
+    .contacts:
+        const_4 v2, 5
+        if_ne v1, v2, .done
+        invoke_virtual '->contactsClick(I)V', p0, v0
         return_void
     .done:
         return_void
@@ -39,9 +44,15 @@ macro listeners
         return_void
     .flight:
         const_4 v1, 3
-        if_ne v0, v1, .done
+        if_ne v0, v1, .contacts
         const_4 v1, 0
         invoke_virtual '->validateFlight(Z)V', p0, v1
+        return_void
+    .contacts:
+        const_4 v1, 5
+        if_ne v0, v1, .done
+        const v1, 50
+        invoke_virtual '->contactsClick(I)V', p0, v1
         return_void
     .done:
         return_void
